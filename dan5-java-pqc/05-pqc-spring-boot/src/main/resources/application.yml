@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: pqc-spring-boot
+  # SSL bundle: centralno mjesto za ključeve/certifikate (server, klijenti, baze, Kafka...)
+  ssl:
+    bundle:
+      jks:
+        web:
+          keystore:
+            location: classpath:tls/server.p12
+            password: tecaj2026
+            type: PKCS12
+          key:
+            alias: server
+          options:
+            enabled-protocols: TLSv1.3     # hibridni PQC key exchange postoji samo u TLS 1.3
+
+server:
+  port: 8443
+  ssl:
+    bundle: web
+  http2:
+    enabled: true
+
+pqc:
+  potpis-algoritam: ML-DSA-65
+  kem-algoritam: ML-KEM-768
+  # tls-grupe: postavite u profilu (vidi application-pqc-strogo.yml)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,configprops

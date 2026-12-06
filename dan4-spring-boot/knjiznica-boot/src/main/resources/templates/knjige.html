@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmenti/raspored :: head('Popis knjiga')}"></head>
+<body>
+<header th:replace="~{fragmenti/raspored :: zaglavlje}"></header>
+<main>
+    <h1>Popis knjiga</h1>
+    <p class="poruka" th:if="${poruka}" th:text="${poruka}">Poruka</p>
+
+    <form method="get" th:action="@{/knjige}" class="trazi">
+        <input type="search" name="pojam" th:value="${pojam}" placeholder="Naslov ili autor…">
+        <button type="submit">Traži</button>
+        <a class="gumb" th:href="@{/knjige/nova}">+ Nova knjiga</a>
+    </form>
+
+    <table>
+        <thead><tr><th>Naslov</th><th>Autor</th><th>Godina</th><th>ISBN</th></tr></thead>
+        <tbody>
+        <!-- th:each zamjenjuje <c:forEach>, a th:text automatski escapira sadržaj (zaštita od XSS-a) -->
+        <tr th:each="k : ${knjige}">
+            <td><a th:href="@{/knjige/{id}(id=${k.id})}" th:text="${k.naslov}">Naslov</a></td>
+            <td th:text="${k.autor}">Autor</td>
+            <td th:text="${k.godinaIzdanja}">2000</td>
+            <td th:text="${k.isbn}">ISBN</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(knjige)}"><td colspan="4">Nema knjiga koje odgovaraju pretrazi.</td></tr>
+        </tbody>
+    </table>
+    <p class="napomena">
+        Ukupno: <span th:text="${#lists.size(knjige)}">0</span>
+        · Zadnja pregledana knjiga (kolačić): <span th:text="${zadnjaKnjiga} ?: '-'">-</span>
+    </p>
+</main>
+<footer th:replace="~{fragmenti/raspored :: podnozje}"></footer>
+</body>
+</html>

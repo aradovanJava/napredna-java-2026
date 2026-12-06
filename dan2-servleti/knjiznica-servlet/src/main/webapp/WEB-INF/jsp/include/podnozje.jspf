@@ -1,0 +1,6 @@
+</main>
+<footer>
+    Tečaj napredne Jave · Dan 2 · aktivnih sesija: ${empty applicationScope.aktivneSesije ? 0 : applicationScope.aktivneSesije}
+</footer>
+</body>
+</html>

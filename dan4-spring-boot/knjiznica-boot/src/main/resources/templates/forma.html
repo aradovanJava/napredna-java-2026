@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenti/raspored :: head('Knjiga')}"></head>
+<body>
+<header th:replace="~{fragmenti/raspored :: zaglavlje}"></header>
+<main>
+    <h1 th:text="${knjiga.id == null} ? 'Nova knjiga' : 'Uređivanje knjige'">Knjiga</h1>
+
+    <!-- th:object + th:field = vezanje forme na objekt (kao Spring form tagovi u JSP-u) -->
+    <form class="forma" method="post" th:object="${knjiga}"
+          th:action="${knjiga.id == null} ? @{/knjige/nova} : @{/knjige/{id}/uredi(id=${knjiga.id})}">
+        <label>Naslov <input th:field="*{naslov}"></label>
+        <span class="greska" th:if="${#fields.hasErrors('naslov')}" th:errors="*{naslov}">greška</span>
+
+        <label>Autor <input th:field="*{autor}"></label>
+        <span class="greska" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}">greška</span>
+
+        <label>Godina izdanja <input type="number" th:field="*{godinaIzdanja}"></label>
+        <span class="greska" th:if="${#fields.hasErrors('godinaIzdanja')}" th:errors="*{godinaIzdanja}">greška</span>
+
+        <label>ISBN <input th:field="*{isbn}"></label>
+        <span class="greska" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}">greška</span>
+
+        <button type="submit">Spremi</button>
+        <a th:href="@{/knjige}">Odustani</a>
+    </form>
+</main>
+<footer th:replace="~{fragmenti/raspored :: podnozje}"></footer>
+</body>
+</html>

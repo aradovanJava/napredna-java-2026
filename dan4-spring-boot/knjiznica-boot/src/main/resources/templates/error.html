@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org">
+<!-- Spring Boot automatski koristi templates/error.html za sve neobrađene greške -->
+<head><meta charset="UTF-8"><title>Greška</title><link rel="stylesheet" th:href="@{/css/stil.css}"></head>
+<body>
+<main>
+    <h1>Ups! Greška <span th:text="${status}">500</span></h1>
+    <p th:text="${error}">Opis</p>
+    <p>Zatražena adresa: <code th:text="${path}">/</code></p>
+    <p><a th:href="@{/knjige}">Povratak na popis knjiga</a></p>
+</main>
+</body>
+</html>

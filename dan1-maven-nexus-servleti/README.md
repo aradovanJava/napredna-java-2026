@@ -1,0 +1,56 @@
+# Dan 1 – Maven, Maven Central, Nexus i uvod u servlete
+
+## 01-maven-osnove
+Jednostavan JAR projekt: GAV koordinate, ovisnosti i *scope*, BOM, pluginovi, *resource filtering*, profili.
+
+```bash
+cd 01-maven-osnove
+mvn clean package                 # validate → compile → test → package
+java -jar target/maven-osnove-1.0.0-SNAPSHOT.jar
+mvn package -Pprodukcija          # aktivacija profila (pogledajte target/classes/aplikacija.properties)
+mvn dependency:tree               # stablo (tranzitivnih) ovisnosti
+mvn help:effective-pom            # konačni POM nakon nasljeđivanja
+mvn exec:java                     # pokretanje bez pakiranja
+```
+
+**Vježbe:** dodajte ovisnost `com.google.guava:guava` (pronađite je na https://central.sonatype.com),
+napišite test koji je koristi i pogledajte `~/.m2/repository`.
+
+## 02-maven-multimodul
+Roditeljski POM (`packaging=pom`) s modulima `knjiznica-model` i `knjiznica-cli`,
+`dependencyManagement` / `pluginManagement`, reactor.
+
+```bash
+cd 02-maven-multimodul
+mvn clean install                       # gradi oba modula ispravnim redoslijedom
+mvn -pl knjiznica-cli exec:java -Dexec.args="krleža"
+mvn -pl knjiznica-model test            # samo jedan modul
+```
+
+## 03-nexus-docker – lokalni Nexus repozitorij
+```bash
+cd 03-nexus-docker
+docker compose up -d                    # prvo pokretanje traje 1–3 minute
+./nexus-lozinka.sh                      # (Windows: .\nexus-lozinka.ps1) početna admin lozinka
+```
+1. Otvorite http://localhost:8081, prijavite se kao `admin`, u čarobnjaku postavite lozinku **`admin123`**
+   i omogućite *anonymous access*.
+2. Pogledajte repozitorije: `maven-central` (proxy), `maven-releases` / `maven-snapshots` (hosted), `maven-public` (group).
+3. Koristite priloženi `settings.xml` (mirror na `maven-public` + vjerodajnice):
+   ```bash
+   cd nexus-demo-lib && mvn -s ../settings.xml clean deploy     # objava u maven-snapshots
+   cd ../nexus-klijent && mvn -s ../settings.xml -U compile exec:java
+   ```
+4. U Nexusu (Browse → maven-public) provjerite da su preuzete biblioteke s Maven Centrala sada u cacheu.
+
+U IntelliJ-u: **Settings → Build Tools → Maven → User settings file** → odaberite `settings.xml`
+(ili ga kopirajte u `~/.m2/settings.xml`).
+
+## 04-prvi-servlet
+```bash
+cd 04-prvi-servlet
+mvn jetty:run          # http://localhost:8080
+mvn package            # target/prvi-servlet.war -> može se kopirati u Tomcat 11 (webapps/)
+```
+Sadrži: `@WebServlet`, `doGet`/`doPost`, parametri zahtjeva, statusni kodovi, `web.xml`,
+init/context parametri i životni ciklus servleta (`init` → `service` → `destroy`).

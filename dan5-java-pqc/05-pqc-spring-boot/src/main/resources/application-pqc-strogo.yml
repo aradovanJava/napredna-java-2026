@@ -1,0 +1,5 @@
+# Profil "pqc-strogo" (ZAHTIJEVA JDK 27+):
+#   mvn spring-boot:run -Dspring-boot.run.profiles=pqc-strogo
+# Server prihvaća SAMO hibridne post-kvantne grupe – klasični klijenti se ne mogu spojiti.
+pqc:
+  tls-grupe: X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024

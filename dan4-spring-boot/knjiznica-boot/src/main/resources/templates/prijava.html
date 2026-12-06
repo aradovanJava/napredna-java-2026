@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenti/raspored :: head('Prijava')}"></head>
+<body>
+<header th:replace="~{fragmenti/raspored :: zaglavlje}"></header>
+<main>
+    <h1>Prijava</h1>
+    <p class="greska" th:if="${param.error}">Neispravno korisničko ime ili lozinka</p>
+    <p class="poruka" th:if="${param.logout}">Uspješno ste se odjavili.</p>
+
+    <!-- POST /prijava obrađuje Spring Security (UsernamePasswordAuthenticationFilter) -->
+    <form class="forma" method="post" th:action="@{/prijava}">
+        <label>Korisničko ime <input name="korisnickoIme" autofocus></label>
+        <label>Lozinka <input name="lozinka" type="password"></label>
+        <button type="submit">Prijavi se</button>
+    </form>
+    <p class="napomena">Demo korisnici: <code>admin / admin123</code> (ADMIN), <code>polaznik / java2026</code> (USER)</p>
+</main>
+<footer th:replace="~{fragmenti/raspored :: podnozje}"></footer>
+</body>
+</html>

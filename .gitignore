@@ -1,0 +1,11 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+out/
+.DS_Store
+*.db
+*.mv.db
+*.trace.db
+nexus-data/

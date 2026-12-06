@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenti/raspored :: head('Greška')}"></head>
+<body>
+<header th:replace="~{fragmenti/raspored :: zaglavlje}"></header>
+<main>
+    <h1>Ups! Greška <span th:text="${status}">404</span></h1>
+    <p th:text="${poruka}">Poruka</p>
+    <p>Zatražena adresa: <code th:text="${uri}">/</code></p>
+    <p><a th:href="@{/knjige}">Povratak na popis knjiga</a></p>
+</main>
+<footer th:replace="~{fragmenti/raspored :: podnozje}"></footer>
+</body>
+</html>

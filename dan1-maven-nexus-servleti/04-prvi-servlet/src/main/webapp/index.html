@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prvi servlet</title>
+    <style>body{font-family:sans-serif;max-width:40rem;margin:2rem auto} input{margin:.2rem}</style>
+</head>
+<body>
+<h1>Dan 1 – Prvi servlet</h1>
+<ul>
+    <li><a href="pozdrav?ime=Polaznik">GET /pozdrav?ime=Polaznik</a></li>
+    <li><a href="ciklus">GET /ciklus</a> (pratite konzolu)</li>
+</ul>
+<h2>Kalkulator (POST)</h2>
+<form method="post" action="kalkulator">
+    <input name="a" size="5" value="6">
+    <select name="op"><option>+</option><option>-</option><option>*</option><option>/</option></select>
+    <input name="b" size="5" value="7">
+    <button type="submit">Izračunaj</button>
+</form>
+</body>
+</html>

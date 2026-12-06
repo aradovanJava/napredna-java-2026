@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Agregatorski POM cijelog tečaja – omogućuje da se u IntelliJ-u otvori cijeli repozitorij
+  (File -> Open -> odaberite ovu mapu) i da se svi primjeri izgrade jednom naredbom:
+      mvn clean verify
+  Svaki primjer je i SAMOSTALAN Maven projekt koji se može otvoriti zasebno.
+  Napomena: 03-nexus-docker se ovdje gradi bez Nexusa (nexus-klijent dohvaća biblioteku iz reactora).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>hr.tecaj.napredna</groupId>
+    <artifactId>napredna-java-2026</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Tečaj napredne Jave 2026</name>
+
+    <modules>
+        <!-- Dan 1 -->
+        <module>dan1-maven-nexus-servleti/01-maven-osnove</module>
+        <module>dan1-maven-nexus-servleti/02-maven-multimodul</module>
+        <module>dan1-maven-nexus-servleti/03-nexus-docker/nexus-demo-lib</module>
+        <module>dan1-maven-nexus-servleti/03-nexus-docker/nexus-klijent</module>
+        <module>dan1-maven-nexus-servleti/04-prvi-servlet</module>
+        <!-- Dan 2 -->
+        <module>dan2-servleti/knjiznica-servlet</module>
+        <!-- Dan 3 -->
+        <module>dan3-spring/knjiznica-spring</module>
+        <!-- Dan 4 -->
+        <module>dan4-spring-boot/knjiznica-boot</module>
+        <!-- Dan 5 -->
+        <module>dan5-java-pqc/01-java-novosti</module>
+        <module>dan5-java-pqc/02-pqc-jdk</module>
+        <module>dan5-java-pqc/03-pqc-bouncycastle</module>
+        <module>dan5-java-pqc/04-pqc-spring</module>
+        <module>dan5-java-pqc/05-pqc-spring-boot</module>
+    </modules>
+</project>

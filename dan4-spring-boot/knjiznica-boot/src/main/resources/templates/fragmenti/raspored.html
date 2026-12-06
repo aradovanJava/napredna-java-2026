@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- Zajednički fragmenti: zaglavlje i podnožje (zamjena za .jspf datoteke) -->
+<head th:fragment="head(naslov)">
+    <meta charset="UTF-8">
+    <title th:text="${naslov} + ' · ' + ${svojstva?.naziv}">Knjižnica</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+</head>
+<body>
+<header th:fragment="zaglavlje">
+    <a class="logo" th:href="@{/knjige}">📚 Knjižnica <small>Spring Boot</small></a>
+    <nav>
+        <span sec:authorize="isAuthenticated()">
+            Prijavljeni ste kao <strong sec:authentication="name">korisnik</strong>
+            <form class="inline" method="post" th:action="@{/odjava}">
+                <button type="submit">Odjava</button>
+            </form>
+        </span>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/prijava}">Prijava</a>
+    </nav>
+</header>
+<footer th:fragment="podnozje">
+    Tečaj napredne Jave · Dan 4 · Spring Boot <span th:text="${bootVerzija}">4.x</span>
+    · <span th:text="${svojstva?.poruka}">poruka</span>
+</footer>
+</body>
+</html>

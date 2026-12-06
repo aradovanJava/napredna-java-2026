@@ -1,0 +1,4 @@
+</main>
+<footer>Tečaj napredne Jave · Dan 3 · Spring Framework <%= org.springframework.core.SpringVersion.getVersion() %></footer>
+</body>
+</html>

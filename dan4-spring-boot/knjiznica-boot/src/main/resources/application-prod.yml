@@ -1,0 +1,16 @@
+# Profil "prod": pokretanje s  --spring.profiles.active=prod  ili  SPRING_PROFILES_ACTIVE=prod
+spring:
+  jpa:
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+  thymeleaf:
+    cache: true
+
+knjiznica:
+  poruka: Produkcijsko okruženje
+
+logging:
+  level:
+    hr.tecaj: info

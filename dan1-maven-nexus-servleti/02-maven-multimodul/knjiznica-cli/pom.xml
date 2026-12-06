@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hr.tecaj.napredna</groupId>
+        <artifactId>knjiznica-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>knjiznica-cli</artifactId>
+    <name>Dan 1 :: knjiznica-cli</name>
+
+    <dependencies>
+        <!-- ovisnost o drugom modulu istog projekta – verzija iz dependencyManagement -->
+        <dependency>
+            <groupId>hr.tecaj.napredna</groupId>
+            <artifactId>knjiznica-model</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>hr.tecaj.knjiznica.cli.KnjiznicaCli</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

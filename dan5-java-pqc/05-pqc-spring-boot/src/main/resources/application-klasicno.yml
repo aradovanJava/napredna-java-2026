@@ -1,0 +1,4 @@
+# Profil "klasicno" – radi na svakom JDK-u; koristi se za provjeru da mehanizam
+# odabira TLS grupa funkcionira i na JDK 25.
+pqc:
+  tls-grupe: x25519,secp256r1

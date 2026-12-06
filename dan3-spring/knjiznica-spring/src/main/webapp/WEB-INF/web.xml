@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DispatcherServlet se registrira iz Jave (WebAppInitializer), pa web.xml više nije nužan.
+  Ovdje ga zadržavamo samo za JSP postavke i stranice za greške.
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1" metadata-complete="false">
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <include-prelude>/WEB-INF/jsp/include/zaglavlje.jspf</include-prelude>
+            <include-coda>/WEB-INF/jsp/include/podnozje.jspf</include-coda>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- Sesija se prati isključivo kolačićem (bez ;jsessionid u URL-u) -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <error-page>
+        <location>/WEB-INF/jsp/greska.jsp</location>
+    </error-page>
+</web-app>

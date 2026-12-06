@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmenti/raspored :: head(${knjiga.naslov})}"></head>
+<body>
+<header th:replace="~{fragmenti/raspored :: zaglavlje}"></header>
+<main>
+    <p class="poruka" th:if="${poruka}" th:text="${poruka}">Poruka</p>
+    <h1 th:text="${knjiga.naslov}">Naslov</h1>
+    <dl>
+        <dt>Autor</dt><dd th:text="${knjiga.autor}">Autor</dd>
+        <dt>Godina izdanja</dt><dd th:text="${knjiga.godinaIzdanja}">2000</dd>
+        <dt>ISBN</dt><dd th:text="${knjiga.isbn}">ISBN</dd>
+    </dl>
+    <p>
+        <a class="gumb" th:href="@{/knjige/{id}/uredi(id=${knjiga.id})}">Uredi</a>
+        <!-- gumb za brisanje vidi samo administrator; th:action automatski dodaje CSRF token -->
+        <form sec:authorize="hasRole('ADMIN')" class="inline" method="post"
+              th:action="@{/knjige/{id}/obrisi(id=${knjiga.id})}" onsubmit="return confirm('Obrisati knjigu?')">
+            <button type="submit" class="opasno">Obriši</button>
+        </form>
+        <a th:href="@{/knjige}">← Natrag na popis</a>
+    </p>
+</main>
+<footer th:replace="~{fragmenti/raspored :: podnozje}"></footer>
+</body>
+</html>

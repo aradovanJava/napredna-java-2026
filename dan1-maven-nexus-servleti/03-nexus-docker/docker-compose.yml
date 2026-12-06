@@ -1,0 +1,19 @@
+# Lokalni Sonatype Nexus Repository (Community Edition)
+# Pokretanje:   docker compose up -d
+# Logovi:       docker compose logs -f nexus
+# Zaustavljanje: docker compose down        (podaci ostaju u volumenu nexus-data)
+services:
+  nexus:
+    image: sonatype/nexus3:latest
+    container_name: nexus
+    ports:
+      - "8081:8081"   # web sučelje i Maven repozitoriji
+    volumes:
+      - nexus-data:/nexus-data
+    environment:
+      # Nexus treba barem 2-3 GB memorije
+      INSTALL4J_ADD_VM_PARAMS: "-Xms1g -Xmx2g -XX:MaxDirectMemorySize=2g"
+    restart: unless-stopped
+
+volumes:
+  nexus-data:
