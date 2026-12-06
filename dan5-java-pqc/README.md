@@ -8,6 +8,19 @@
 | `04-pqc-spring` | PQC ključevi i servisi kao Spring beanovi (bez Boota), algoritmi iz konfiguracije | `mvn compile exec:java` |
 | `05-pqc-spring-boot` | HTTPS preko SSL bundlea, odabir hibridnih TLS grupa za Tomcat, REST API za ML-DSA potpis i ML-KEM šifriranje, klijent | `mvn spring-boot:run`, zatim Run na `PqcKlijent` |
 
+## Projekt 01 – preview primjeri i verzija JDK-a
+*Preview* značajke Java prevoditelj dopušta samo kad je `release` jednak verziji JDK-a koji prevodi
+(npr. na JDK 27 javlja grešku `invalid source release 25 with --enable-preview`). Zato su preview
+primjeri (`PrimitivniUzorci`, `StrukturiranaKonkurentnost`) odvojeni u mapu `src/preview/java`:
+
+| JDK | Što se gradi |
+|-----|--------------|
+| 25 | sve – Maven profil `preview-jdk25` aktivira se automatski i dodaje `--enable-preview` |
+| 26, 27… | samo finalne značajke Jave 25; `SviPrimjeri` ispisuje da su preview primjeri preskočeni |
+
+Profil možete isključiti i ručno: `mvn compile -P '!preview-jdk25'`. API preview značajki mijenja se
+između verzija (npr. `StructuredTaskScope`), pa su primjeri pisani za JDK 25.
+
 ## Projekt 05 – profili za TLS grupe
 | Profil | Grupe | JDK |
 |--------|-------|-----|

@@ -1,8 +1,5 @@
 package hr.tecaj.java25;
 
-import hr.tecaj.java25.preview.PrimitivniUzorci;
-import hr.tecaj.java25.preview.StrukturiranaKonkurentnost;
-
 /** Pokreće sve primjere redom. Svaki primjer ima i vlastitu main metodu. */
 public class SviPrimjeri {
 
@@ -20,9 +17,23 @@ public class SviPrimjeri {
         naslov("Scoped Values (Java 25)");
         ScopedValues.main();
         naslov("Primitivni tipovi u uzorcima (PREVIEW)");
-        PrimitivniUzorci.main();
+        pokreniPreview("hr.tecaj.java25.preview.PrimitivniUzorci");
         naslov("Strukturirana konkurentnost (PREVIEW)");
-        StrukturiranaKonkurentnost.main();
+        pokreniPreview("hr.tecaj.java25.preview.StrukturiranaKonkurentnost");
+    }
+
+    /**
+     * Preview primjeri (src/preview/java) prevode se samo na JDK 25 (profil preview-jdk25),
+     * jer preview značajke rade samo kad je release jednak verziji JDK-a. Zato ih pozivamo
+     * refleksijom: na novijem JDK-u klasa ne postoji i primjer se preskače.
+     */
+    private static void pokreniPreview(String klasa) throws Exception {
+        try {
+            Class.forName(klasa).getMethod("main").invoke(null);
+        } catch (ClassNotFoundException e) {
+            IO.println("Preskočeno: preview primjeri nisu prevedeni – prevode se samo na JDK 25, profilom preview-jdk25 (trenutno: Java "
+                    + Runtime.version().feature() + ").");
+        }
     }
 
     private static void naslov(String t) {

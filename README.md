@@ -34,6 +34,8 @@ Detaljan raspored po satima: **[KURIKULUM.md](KURIKULUM.md)** · Prezentacije: *
    a Spring Boot aplikacije desnim klikom na klasu s `main` metodom → **Run**.
 
 Cijeli repozitorij možete izgraditi i testirati jednom naredbom: `mvn clean verify`.
+Build radi na **JDK 25 i na novijim JDK-ovima (npr. 27)**. Jedina razlika: *preview* primjeri u
+`dan5-java-pqc/01-java-novosti` prevode se samo na JDK 25 (vidi README Dana 5); na novijem JDK-u se preskaču.
 
 ## Demo korisnici (Dan 2–4)
 
