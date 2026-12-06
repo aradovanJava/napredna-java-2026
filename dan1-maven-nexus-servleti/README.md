@@ -21,11 +21,14 @@ Roditeljski POM (`packaging=pom`) s modulima `knjiznica-model` i `knjiznica-cli`
 `dependencyManagement` / `pluginManagement`, reactor.
 
 ```bash
-cd 02-maven-multimodul
+cd 02-maven-multimodul                  # VAŽNO: naredbe s -pl pokrećite iz ove mape
 mvn clean install                       # gradi oba modula ispravnim redoslijedom
-mvn -pl knjiznica-cli exec:java -Dexec.args="krleža"
+mvn -pl knjiznica-cli exec:java -Dexec.args="krleža"   # radi tek nakon install-a
 mvn -pl knjiznica-model test            # samo jedan modul
 ```
+> `-pl` traži modul u *trenutnom* reactoru: pokrenuto iz korijena repozitorija ili iz `dan1-maven-nexus-servleti`
+> javlja „Could not find the selected project in the reactor”. `exec:java` na jednom modulu treba `knjiznica-model`
+> iz `~/.m2`, pa je potreban `mvn install`. Ako Windows konzola pokvari „ž”, upišite `krle` ili prije pokrenite `chcp 65001`.
 
 ## 03-nexus-docker – lokalni Nexus repozitorij
 ```bash
