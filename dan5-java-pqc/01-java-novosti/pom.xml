@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Dan 5 – Novosti u Javi 21 – 25 (LTS) i pregled Jave 26/27.
-  Neki primjeri koriste PREVIEW značajke -> uključena je opcija enable-preview.
-  IntelliJ: Project Structure -> Language level "25 (Preview)" (postavlja se automatski iz POM-a).
+  Primjeri u src/main/java koriste samo finalne značajke Jave 25 i grade se na JDK 25, 26, 27...
+  PREVIEW primjeri (src/preview/java) mogu se prevesti samo JDK-om iste verzije kao release (25),
+  pa ih uključuje profil "preview-jdk25" koji se AUTOMATSKI aktivira kad Maven radi na JDK 25.
+  Na novijem JDK-u preview primjeri se preskaču, a ostatak projekta radi normalno.
+  IntelliJ: na JDK 25 Language level postaje "25 (Preview)" automatski iz POM-a.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -19,6 +22,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Glavna klasa za mvn exec:java -Dexec.mainClass=... -->
         <exec.mainClass>hr.tecaj.java25.SviPrimjeri</exec.mainClass>
+        <!-- Bezopasna zamjena za zastavicu enable-preview kad profil preview-jdk25 nije aktivan -->
+        <java.preview.zastavica>-Dtecaj.preview=iskljuceno</java.preview.zastavica>
     </properties>
 
     <build>
@@ -49,11 +54,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.16.0</version>
-                <configuration>
-                    <compilerArgs>
-                        <arg>--enable-preview</arg>
-                    </compilerArgs>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -62,7 +62,7 @@
                 <configuration>
                     <executable>java</executable>
                     <arguments>
-                        <argument>--enable-preview</argument>
+                        <argument>${java.preview.zastavica}</argument>
                         <argument>-classpath</argument>
                         <classpath/>
                         <argument>${exec.mainClass}</argument>
@@ -71,4 +71,49 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Preview primjeri: aktivno samo na JDK 25 (preview vrijedi samo za release = verzija JDK-a) -->
+        <profile>
+            <id>preview-jdk25</id>
+            <activation>
+                <jdk>[25,26)</jdk>
+            </activation>
+            <properties>
+                <java.preview.zastavica>--enable-preview</java.preview.zastavica>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.9.0</version>
+                        <executions>
+                            <execution>
+                                <id>preview-izvori</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>add-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>src/preview/java</source>
+                                    </sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <compilerArgs>
+                                <arg>--enable-preview</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
