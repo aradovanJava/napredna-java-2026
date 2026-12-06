@@ -28,22 +28,22 @@
 
     <build>
         <plugins>
-            <!-- Preview značajke rade samo s JDK-om iste verzije kao 'release' -> traži se točno JDK 25 -->
+            <!-- release 25 traži barem JDK 25; preview primjeri se na novijem JDK-u preskaču (profil preview-jdk25) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <version>3.5.0</version>
                 <executions>
                     <execution>
-                        <id>zahtijevaj-jdk-25</id>
+                        <id>zahtijevaj-jdk-25-ili-noviji</id>
                         <goals>
                             <goal>enforce</goal>
                         </goals>
                         <configuration>
                             <rules>
                                 <requireJavaVersion>
-                                    <version>[25,26)</version>
-                                    <message>Modul java-novosti koristi --enable-preview za Javu 25 i mora se prevoditi JDK-om 25 (trenutno: ${java.version}). Postavite JAVA_HOME / Maven Runner JRE na JDK 25.</message>
+                                    <version>[25,)</version>
+                                    <message>Modul java-novosti zahtijeva JDK 25 ili noviji (trenutno: ${java.version}). Preview primjeri iz src/preview/java prevode se samo na JDK 25.</message>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>
