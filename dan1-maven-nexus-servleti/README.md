@@ -21,11 +21,14 @@ Roditeljski POM (`packaging=pom`) s modulima `knjiznica-model` i `knjiznica-cli`
 `dependencyManagement` / `pluginManagement`, reactor.
 
 ```bash
-cd 02-maven-multimodul
+cd 02-maven-multimodul                  # VAŽNO: naredbe s -pl pokrećite iz ove mape
 mvn clean install                       # gradi oba modula ispravnim redoslijedom
-mvn -pl knjiznica-cli exec:java -Dexec.args="krleža"
+mvn -pl knjiznica-cli exec:java -Dexec.args="krleža"   # radi tek nakon install-a
 mvn -pl knjiznica-model test            # samo jedan modul
 ```
+> `-pl` traži modul u *trenutnom* reactoru: pokrenuto iz korijena repozitorija ili iz `dan1-maven-nexus-servleti`
+> javlja „Could not find the selected project in the reactor”. `exec:java` na jednom modulu treba `knjiznica-model`
+> iz `~/.m2`, pa je potreban `mvn install`. Ako Windows konzola pokvari „ž”, upišite `krle` ili prije pokrenite `chcp 65001`.
 
 ## 03-nexus-docker – lokalni Nexus repozitorij
 ```bash
@@ -45,6 +48,13 @@ docker compose up -d                    # prvo pokretanje traje 1–3 minute
 
 U IntelliJ-u: **Settings → Build Tools → Maven → User settings file** → odaberite `settings.xml`
 (ili ga kopirajte u `~/.m2/settings.xml`).
+
+**Provjera da Maven ide preko Nexusa** (iz mape `01-maven-osnove`; zaseban lokalni repozitorij da se
+preuzimanje vidi bez brisanja `~/.m2`):
+```bash
+mvn -s ../03-nexus-docker/settings.xml "-Dmaven.repo.local=target/m2-nexus" clean compile
+# ispis: Downloading from nexus: http://localhost:8081/repository/maven-public/...
+```
 
 ## 04-prvi-servlet
 ```bash
