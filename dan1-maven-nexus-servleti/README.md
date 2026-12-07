@@ -49,6 +49,13 @@ docker compose up -d                    # prvo pokretanje traje 1–3 minute
 U IntelliJ-u: **Settings → Build Tools → Maven → User settings file** → odaberite `settings.xml`
 (ili ga kopirajte u `~/.m2/settings.xml`).
 
+**Provjera da Maven ide preko Nexusa** (iz mape `01-maven-osnove`; zaseban lokalni repozitorij da se
+preuzimanje vidi bez brisanja `~/.m2`):
+```bash
+mvn -s ../03-nexus-docker/settings.xml "-Dmaven.repo.local=target/m2-nexus" clean compile
+# ispis: Downloading from nexus: http://localhost:8081/repository/maven-public/...
+```
+
 ## 04-prvi-servlet
 ```bash
 cd 04-prvi-servlet
