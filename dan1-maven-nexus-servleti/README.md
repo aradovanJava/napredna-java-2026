@@ -39,22 +39,33 @@ docker compose up -d                    # prvo pokretanje traje 1–3 minute
 1. Otvorite http://localhost:8081, prijavite se kao `admin`, u čarobnjaku postavite lozinku **`admin123`**
    i omogućite *anonymous access*.
 2. Pogledajte repozitorije: `maven-central` (proxy), `maven-releases` / `maven-snapshots` (hosted), `maven-public` (group).
-3. Koristite priloženi `settings.xml` (mirror na `maven-public` + vjerodajnice):
+3. Koristite priloženi `settings.xml` (mirror na `maven-public` + vjerodajnice). Obje naredbe pokrenite
+   iz mape `03-nexus-docker`; `-f` bira projekt, pa nije potreban `cd` (radi jednako u bashu, PowerShellu i cmd-u):
    ```bash
-   cd nexus-demo-lib && mvn -s ../settings.xml clean deploy     # objava u maven-snapshots
-   cd ../nexus-klijent && mvn -s ../settings.xml -U compile exec:java
+   mvn -s settings.xml -f nexus-demo-lib clean deploy               # objava u maven-snapshots
+   mvn -s settings.xml -f nexus-klijent -U compile exec:java        # preuzima biblioteku iz Nexusa
    ```
+   Ako `exec:java` javi „on project nexus-demo-lib: The parameter 'mainClass' is missing”, naredba je
+   pokrenuta u mapi biblioteke umjesto klijenta (npr. `cd` nije izvršen jer Windows PowerShell 5.1 ne
+   podržava `&&`). Biblioteka nema glavnu klasu; pokreće se samo klijent.
 4. U Nexusu (Browse → maven-public) provjerite da su preuzete biblioteke s Maven Centrala sada u cacheu.
 
 U IntelliJ-u: **Settings → Build Tools → Maven → User settings file** → odaberite `settings.xml`
 (ili ga kopirajte u `~/.m2/settings.xml`).
 
-**Provjera da Maven ide preko Nexusa** (iz mape `01-maven-osnove`; zaseban lokalni repozitorij da se
-preuzimanje vidi bez brisanja `~/.m2`):
+**Provjera da Maven ide preko Nexusa** (iz mape `01-maven-osnove`; zaseban, prazan lokalni repozitorij
+da se preuzimanje vidi bez brisanja `~/.m2`):
 ```bash
-mvn -s ../03-nexus-docker/settings.xml "-Dmaven.repo.local=target/m2-nexus" clean compile
-# ispis: Downloading from nexus: http://localhost:8081/repository/maven-public/...
+# Linux / macOS
+mvn -s ../03-nexus-docker/settings.xml -Dmaven.repo.local=/tmp/m2-nexus clean compile
 ```
+```powershell
+# Windows PowerShell (u cmd-u: -Dmaven.repo.local=%TEMP%\m2-nexus)
+mvn -s ..\03-nexus-docker\settings.xml "-Dmaven.repo.local=$env:TEMP\m2-nexus" clean compile
+```
+Ispis treba sadržavati `Downloading from nexus: http://localhost:8081/repository/maven-public/...`.
+Lokalni repozitorij **ne smije biti unutar `target/`**: `clean` bi tada brisao i JAR-ove pluginova koje
+Maven upravo koristi (na Windowsu: „Failed to delete … maven-shared-utils-….jar”).
 
 ## 04-prvi-servlet
 ```bash
