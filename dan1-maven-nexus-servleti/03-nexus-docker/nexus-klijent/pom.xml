@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Projekt koji koristi biblioteku objavljenu u lokalni Nexus.
-  Prije pokretanja objavite nexus-demo-lib:  (cd ../nexus-demo-lib && mvn -s ../settings.xml deploy)
-  Zatim:  mvn -s ../settings.xml compile exec:java
+  Iz mape 03-nexus-docker najprije objavite biblioteku:  mvn -s settings.xml -f nexus-demo-lib clean deploy
+  Zatim pokrenite klijent:                              mvn -s settings.xml -f nexus-klijent -U compile exec:java
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
